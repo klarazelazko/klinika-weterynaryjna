@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+    Formularz "Dodawanie właściciela" (lab 3, wzór z wykładu MAUI_3: TowarView).
+    Każde pole jest powiązane ({Binding ...}) z właściwością w WlascicielViewModel.
+    Gwiazdka * = pole wymagane (sprawdza to WalidujAsync w ViewModelu).
+-->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:KlinikaWeterynaryjna.ViewModels"
+             x:Class="KlinikaWeterynaryjna.Views.WlascicielView"
+             x:DataType="vm:WlascicielViewModel"
+             Title="Dodawanie właściciela">
+
+    <ScrollView BackgroundColor="{StaticResource White}">
+        <VerticalStackLayout Padding="20"
+                             Spacing="10"
+                             MaximumWidthRequest="450"
+                             HorizontalOptions="Start"
+                             BackgroundColor="{StaticResource White}">
+
+            <Label Text="Dodawanie właściciela" Style="{StaticResource HeaderStyle}" />
+
+            <Label Text="Imię *" Style="{StaticResource LabelStyle}" />
+            <Border Style="{StaticResource EntryBorderStyle}">
+                <Entry Text="{Binding Imie}" MaxLength="50"
+                       Style="{StaticResource EntryStyle}" />
+            </Border>
+            <Label Text="Nazwisko *" Style="{StaticResource LabelStyle}" />
+            <Border Style="{StaticResource EntryBorderStyle}">
+                <Entry Text="{Binding Nazwisko}" MaxLength="80"
+                       Style="{StaticResource EntryStyle}" />
+            </Border>
+            <Label Text="Telefon *" Style="{StaticResource LabelStyle}" />
+            <Border Style="{StaticResource EntryBorderStyle}">
+                <Entry Text="{Binding Telefon}" MaxLength="20" Keyboard="Telephone"
+                       Style="{StaticResource EntryStyle}" />
+            </Border>
+            <Label Text="E-mail" Style="{StaticResource LabelStyle}" />
+            <Border Style="{StaticResource EntryBorderStyle}">
+                <Entry Text="{Binding Email}" MaxLength="100" Keyboard="Email"
+                       Style="{StaticResource EntryStyle}" />
+            </Border>
+            <Label Text="Adres" Style="{StaticResource LabelStyle}" />
+            <Border Style="{StaticResource EntryBorderStyle}">
+                <Entry Text="{Binding Adres}" MaxLength="200"
+                       Style="{StaticResource EntryStyle}" />
+            </Border>
+
+            <!-- Przyciski: Command łączy kliknięcie z komendą z klasy bazowej ObiektViewModel. -->
+            <HorizontalStackLayout Spacing="10">
+                <Button Text="Zapisz właściciela"
+                        Command="{Binding ZapiszCommand}"
+                        Style="{StaticResource ButtonStyle}" />
+                <Button Text="Anuluj"
+                        Command="{Binding AnulujCommand}"
+                        Style="{StaticResource AnulujButtonStyle}" />
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

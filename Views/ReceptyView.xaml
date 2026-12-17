@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+    Widok listy "Recepty" (lab 3: tabela z kluczami obcymi, wzór z wykładu MAUI_4: FakturyView).
+    Wiersz to obiekt ReceptaForView – zamiast numerów Id z kluczy obcych ma nazwy z tabel powiązanych.
+-->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:KlinikaWeterynaryjna.ViewModels"
+             xmlns:item="clr-namespace:KlinikaWeterynaryjna.ViewModels.ItemViewModel"
+             x:Class="KlinikaWeterynaryjna.Views.ReceptyView"
+             x:DataType="vm:ReceptyViewModel"
+             Title="Recepty">
+
+    <Grid Padding="10"
+          RowDefinitions="Auto,Auto,*"
+          BackgroundColor="White">
+
+        <Label Grid.Row="0" Text="Recepty" Style="{StaticResource TytulListyStyle}" />
+
+        <!-- Nagłówek tabeli: nazwy kolumn. Szerokości kolumn muszą być takie same jak w wierszach. -->
+        <Grid Grid.Row="1"
+              ColumnDefinitions="50,110,100,150,150,180,130,230,60,90"
+              Style="{StaticResource NaglowekTabeliStyle}">
+            <Label Grid.Column="0" Text="Id" Style="{StaticResource KolumnaNaglowkaStyle}" />
+            <Label Grid.Column="1" Text="Data wizyty" Style="{StaticResource KolumnaNaglowkaStyle}" />
+            <Label Grid.Column="2" Text="Zwierzę" Style="{StaticResource KolumnaNaglowkaStyle}" />
+            <Label Grid.Column="3" Text="Właściciel" Style="{StaticResource KolumnaNaglowkaStyle}" />
+            <Label Grid.Column="4" Text="Weterynarz" Style="{StaticResource KolumnaNaglowkaStyle}" />
+            <Label Grid.Column="5" Text="Lek" Style="{StaticResource KolumnaNaglowkaStyle}" />
+            <Label Grid.Column="6" Text="Postać" Style="{StaticResource KolumnaNaglowkaStyle}" />
+            <Label Grid.Column="7" Text="Dawkowanie" Style="{StaticResource KolumnaNaglowkaStyle}" />
+            <Label Grid.Column="8" Text="Opak." Style="{StaticResource KolumnaNaglowkaStyle}" />
+            <Label Grid.Column="9" Text="Koszt" Style="{StaticResource KolumnaNaglowkaStyle}" />
+        </Grid>
+
+        <!-- Wiersze: CollectionView powtarza ItemTemplate dla każdego elementu z Kolekcja. -->
+        <CollectionView Grid.Row="2"
+                        ItemsSource="{Binding Kolekcja}"
+                        SelectionMode="None">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.EmptyView>
+                <Label Text="Brak danych do wyświetlenia." Padding="10" TextColor="{StaticResource Gray500}" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <!-- W szablonie wiersza BindingContext to jeden obiekt ReceptaForView. -->
+                <DataTemplate x:DataType="item:ReceptaForView">
+                    <Grid ColumnDefinitions="50,110,100,150,150,180,130,230,60,90"
+                          Style="{StaticResource WierszTabeliStyle}">
+                        <Label Grid.Column="0" Text="{Binding Id}" Style="{StaticResource KomorkaStyle}" />
+                        <Label Grid.Column="1" Text="{Binding DataWizyty, StringFormat='{0:dd.MM.yyyy}'}" Style="{StaticResource KomorkaStyle}" />
+                        <Label Grid.Column="2" Text="{Binding ZwierzeImie}" Style="{StaticResource KomorkaStyle}" />
+                        <Label Grid.Column="3" Text="{Binding WlascicielNazwa}" Style="{StaticResource KomorkaStyle}" />
+                        <Label Grid.Column="4" Text="{Binding WeterynarzNazwa}" Style="{StaticResource KomorkaStyle}" />
+                        <Label Grid.Column="5" Text="{Binding LekNazwa}" Style="{StaticResource KomorkaStyle}" />
+                        <Label Grid.Column="6" Text="{Binding LekPostac}" Style="{StaticResource KomorkaStyle}" />
+                        <Label Grid.Column="7" Text="{Binding Dawkowanie}" Style="{StaticResource KomorkaStyle}" />
+                        <Label Grid.Column="8" Text="{Binding IloscOpakowan}" Style="{StaticResource KomorkaStyle}" />
+                        <Label Grid.Column="9" Text="{Binding Koszt, StringFormat='{0:N2} zł'}" Style="{StaticResource KomorkaStyle}" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

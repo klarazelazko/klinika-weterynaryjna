@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+    Formularz "Dodawanie leku" (lab 3, wzór z wykładu MAUI_3: TowarView).
+    Każde pole jest powiązane ({Binding ...}) z właściwością w LekViewModel.
+    Gwiazdka * = pole wymagane (sprawdza to WalidujAsync w ViewModelu).
+-->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:KlinikaWeterynaryjna.ViewModels"
+             x:Class="KlinikaWeterynaryjna.Views.LekView"
+             x:DataType="vm:LekViewModel"
+             Title="Dodawanie leku">
+
+    <ScrollView BackgroundColor="{StaticResource White}">
+        <VerticalStackLayout Padding="20"
+                             Spacing="10"
+                             MaximumWidthRequest="450"
+                             HorizontalOptions="Start"
+                             BackgroundColor="{StaticResource White}">
+
+            <Label Text="Dodawanie leku" Style="{StaticResource HeaderStyle}" />
+
+            <Label Text="Nazwa *" Style="{StaticResource LabelStyle}" />
+            <Border Style="{StaticResource EntryBorderStyle}">
+                <Entry Text="{Binding Nazwa}" MaxLength="100"
+                       Style="{StaticResource EntryStyle}" />
+            </Border>
+            <Label Text="Substancja czynna" Style="{StaticResource LabelStyle}" />
+            <Border Style="{StaticResource EntryBorderStyle}">
+                <Entry Text="{Binding SubstancjaCzynna}" MaxLength="100"
+                       Style="{StaticResource EntryStyle}" />
+            </Border>
+            <Label Text="Postać *" Style="{StaticResource LabelStyle}" />
+            <!-- Picker = lista rozwijana. ItemsSource: skąd brać pozycje, SelectedItem: gdzie zapisać wybór. -->
+            <Border Style="{StaticResource EntryBorderStyle}">
+                <Picker ItemsSource="{Binding DostepnePostacie}"
+                        SelectedItem="{Binding Postac}"
+                        Title="Wybierz..."
+                        TextColor="{StaticResource Gray900}" />
+            </Border>
+            <Label Text="Cena opakowania (zł) *" Style="{StaticResource LabelStyle}" />
+            <Border Style="{StaticResource EntryBorderStyle}">
+                <Entry Text="{Binding CenaOpakowania}" Keyboard="Numeric" Placeholder="np. 35,50"
+                       Style="{StaticResource EntryStyle}" />
+            </Border>
+
+            <!-- Przyciski: Command łączy kliknięcie z komendą z klasy bazowej ObiektViewModel. -->
+            <HorizontalStackLayout Spacing="10">
+                <Button Text="Zapisz lek"
+                        Command="{Binding ZapiszCommand}"
+                        Style="{StaticResource ButtonStyle}" />
+                <Button Text="Anuluj"
+                        Command="{Binding AnulujCommand}"
+                        Style="{StaticResource AnulujButtonStyle}" />
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

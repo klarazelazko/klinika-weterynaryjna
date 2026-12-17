@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Strona startowa. ScrollView pozwala przewijać, VerticalStackLayout układa elementy jeden pod drugim. -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="KlinikaWeterynaryjna.MainPage"
+             Title="Strona główna">
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="12">
+            <Label Text="Klinika weterynaryjna"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource Primary}" />
+            <Label Text="Wybierz pozycję z menu po lewej stronie, aby zobaczyć dane z bazy."
+                   FontSize="16" />
+            <Label Text="Właściciele, Gatunki, Weterynarze, Leki i Usługi to tabele bez kluczy obcych. Nowy rekord dodasz przyciskiem „+ Dodaj” nad listą."
+                   FontSize="14"
+                   TextColor="{StaticResource Gray500}" />
+            <Label Text="Zwierzęta, Wizyty, Usługi na wizytach i Recepty to tabele z kluczami obcymi: zamiast numerów Id pokazują nazwy z tabel powiązanych."
+                   FontSize="14"
+                   TextColor="{StaticResource Gray500}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

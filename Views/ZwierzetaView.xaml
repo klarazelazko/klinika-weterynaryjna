@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+    Widok listy "Zwierzęta" (lab 3: tabela z kluczami obcymi, wzór z wykładu MAUI_4: FakturyView).
+    Wiersz to obiekt ZwierzeForView – zamiast numerów Id z kluczy obcych ma nazwy z tabel powiązanych.
+-->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:KlinikaWeterynaryjna.ViewModels"
+             xmlns:item="clr-namespace:KlinikaWeterynaryjna.ViewModels.ItemViewModel"
+             x:Class="KlinikaWeterynaryjna.Views.ZwierzetaView"
+             x:DataType="vm:ZwierzetaViewModel"
+             Title="Zwierzęta">
+
+    <Grid Padding="10"
+          RowDefinitions="Auto,Auto,*"
+          BackgroundColor="White">
+
+        <Label Grid.Row="0" Text="Zwierzęta" Style="{StaticResource TytulListyStyle}" />
+
+        <!-- Nagłówek tabeli: nazwy kolumn. Szerokości kolumn muszą być takie same jak w wierszach. -->
+        <Grid Grid.Row="1"
+              ColumnDefinitions="50,110,100,80,100,80,130,170,130,70"
+              Style="{StaticResource NaglowekTabeliStyle}">
+            <Label Grid.Column="0" Text="Id" Style="{StaticResource KolumnaNaglowkaStyle}" />
+            <Label Grid.Column="1" Text="Imię" Style="{StaticResource KolumnaNaglowkaStyle}" />
+            <Label Grid.Column="2" Text="Gatunek" Style="{StaticResource KolumnaNaglowkaStyle}" />
+            <Label Grid.Column="3" Text="Płeć" Style="{StaticResource KolumnaNaglowkaStyle}" />
+            <Label Grid.Column="4" Text="Data ur." Style="{StaticResource KolumnaNaglowkaStyle}" />
+            <Label Grid.Column="5" Text="Masa" Style="{StaticResource KolumnaNaglowkaStyle}" />
+            <Label Grid.Column="6" Text="Nr chipa" Style="{StaticResource KolumnaNaglowkaStyle}" />
+            <Label Grid.Column="7" Text="Właściciel" Style="{StaticResource KolumnaNaglowkaStyle}" />
+            <Label Grid.Column="8" Text="Tel. właściciela" Style="{StaticResource KolumnaNaglowkaStyle}" />
+            <Label Grid.Column="9" Text="Wizyty" Style="{StaticResource KolumnaNaglowkaStyle}" />
+        </Grid>
+
+        <!-- Wiersze: CollectionView powtarza ItemTemplate dla każdego elementu z Kolekcja. -->
+        <CollectionView Grid.Row="2"
+                        ItemsSource="{Binding Kolekcja}"
+                        SelectionMode="None">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.EmptyView>
+                <Label Text="Brak danych do wyświetlenia." Padding="10" TextColor="{StaticResource Gray500}" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <!-- W szablonie wiersza BindingContext to jeden obiekt ZwierzeForView. -->
+                <DataTemplate x:DataType="item:ZwierzeForView">
+                    <Grid ColumnDefinitions="50,110,100,80,100,80,130,170,130,70"
+                          Style="{StaticResource WierszTabeliStyle}">
+                        <Label Grid.Column="0" Text="{Binding Id}" Style="{StaticResource KomorkaStyle}" />
+                        <Label Grid.Column="1" Text="{Binding Imie}" Style="{StaticResource KomorkaStyle}" />
+                        <Label Grid.Column="2" Text="{Binding GatunekNazwa}" Style="{StaticResource KomorkaStyle}" />
+                        <Label Grid.Column="3" Text="{Binding Plec}" Style="{StaticResource KomorkaStyle}" />
+                        <Label Grid.Column="4" Text="{Binding DataUrodzenia, StringFormat='{0:dd.MM.yyyy}'}" Style="{StaticResource KomorkaStyle}" />
+                        <Label Grid.Column="5" Text="{Binding MasaKg, StringFormat='{0:N1} kg'}" Style="{StaticResource KomorkaStyle}" />
+                        <Label Grid.Column="6" Text="{Binding NumerChipa}" Style="{StaticResource KomorkaStyle}" />
+                        <Label Grid.Column="7" Text="{Binding WlascicielNazwa}" Style="{StaticResource KomorkaStyle}" />
+                        <Label Grid.Column="8" Text="{Binding WlascicielTelefon}" Style="{StaticResource KomorkaStyle}" />
+                        <Label Grid.Column="9" Text="{Binding LiczbaWizyt}" Style="{StaticResource KomorkaStyle}" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+    AppShell = "szkielet" aplikacji: menu boczne (flyout) i nawigacja między stronami.
+    FlyoutBehavior="Locked" = menu jest zawsze widoczne z lewej strony (jak na wykładzie).
+    Każdy FlyoutItem to jedna pozycja w menu. ShellContent mówi, którą stronę (widok) otworzyć.
+    Route to nazwa trasy: Shell.Current.GoToAsync("//WlascicieleView") otworzy listę właścicieli.
+    "Tabela bez kluczy obcych" ma w menu listę, a nad listą przycisk "+ Dodaj" (lab 3).
+-->
+<Shell
+    x:Class="KlinikaWeterynaryjna.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:KlinikaWeterynaryjna"
+    xmlns:views="clr-namespace:KlinikaWeterynaryjna.Views"
+    Title="Klinika weterynaryjna"
+    Shell.FlyoutBehavior="Locked">
+
+    <!-- Nagłówek nad menu -->
+    <Shell.FlyoutHeader>
+        <Grid HeightRequest="140"
+              Padding="20"
+              BackgroundColor="{StaticResource Primary}">
+            <VerticalStackLayout VerticalOptions="Center">
+                <Label Text="Klinika weterynaryjna"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       TextColor="White" />
+                <Label Text="Panel główny"
+                       FontSize="14"
+                       TextColor="White" />
+            </VerticalStackLayout>
+        </Grid>
+    </Shell.FlyoutHeader>
+
+    <FlyoutItem Title="Strona główna">
+        <ShellContent ContentTemplate="{DataTemplate local:MainPage}"
+                      Route="Home" />
+    </FlyoutItem>
+
+    <!-- Tabele bez kluczy obcych (lab 2) -->
+    <FlyoutItem Title="Właściciele">
+        <ShellContent ContentTemplate="{DataTemplate views:WlascicieleView}"
+                      Route="WlascicieleView" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Gatunki">
+        <ShellContent ContentTemplate="{DataTemplate views:GatunkiView}"
+                      Route="GatunkiView" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Weterynarze">
+        <ShellContent ContentTemplate="{DataTemplate views:WeterynarzeView}"
+                      Route="WeterynarzeView" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Leki">
+        <ShellContent ContentTemplate="{DataTemplate views:LekiView}"
+                      Route="LekiView" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Usługi">
+        <ShellContent ContentTemplate="{DataTemplate views:UslugiView}"
+                      Route="UslugiView" />
+    </FlyoutItem>
+
+    <!-- Tabele z kluczami obcymi (lab 3) -->
+    <FlyoutItem Title="Zwierzęta">
+        <ShellContent ContentTemplate="{DataTemplate views:ZwierzetaView}"
+                      Route="ZwierzetaView" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Wizyty">
+        <ShellContent ContentTemplate="{DataTemplate views:WizytyView}"
+                      Route="WizytyView" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Usługi na wizytach">
+        <ShellContent ContentTemplate="{DataTemplate views:PozycjeWizytView}"
+                      Route="PozycjeWizytView" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Recepty">
+        <ShellContent ContentTemplate="{DataTemplate views:ReceptyView}"
+                      Route="ReceptyView" />
+    </FlyoutItem>
+
+    <!-- Formularze "Dodaj ..." NIE są w menu. Ich trasy rejestrujemy w AppShell.xaml.cs,
+         a otwiera je przycisk "+ Dodaj" nad każdą listą. -->
+
+</Shell>

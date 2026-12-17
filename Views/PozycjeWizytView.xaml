@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+    Widok listy "Usługi na wizytach" (lab 3: tabela z kluczami obcymi, wzór z wykładu MAUI_4: FakturyView).
+    Wiersz to obiekt PozycjaWizytyForView – zamiast numerów Id z kluczy obcych ma nazwy z tabel powiązanych.
+-->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:KlinikaWeterynaryjna.ViewModels"
+             xmlns:item="clr-namespace:KlinikaWeterynaryjna.ViewModels.ItemViewModel"
+             x:Class="KlinikaWeterynaryjna.Views.PozycjeWizytView"
+             x:DataType="vm:PozycjeWizytViewModel"
+             Title="Usługi na wizytach">
+
+    <Grid Padding="10"
+          RowDefinitions="Auto,Auto,*"
+          BackgroundColor="White">
+
+        <Label Grid.Row="0" Text="Usługi na wizytach" Style="{StaticResource TytulListyStyle}" />
+
+        <!-- Nagłówek tabeli: nazwy kolumn. Szerokości kolumn muszą być takie same jak w wierszach. -->
+        <Grid Grid.Row="1"
+              ColumnDefinitions="50,90,130,110,240,70,110,110"
+              Style="{StaticResource NaglowekTabeliStyle}">
+            <Label Grid.Column="0" Text="Id" Style="{StaticResource KolumnaNaglowkaStyle}" />
+            <Label Grid.Column="1" Text="Nr wizyty" Style="{StaticResource KolumnaNaglowkaStyle}" />
+            <Label Grid.Column="2" Text="Data wizyty" Style="{StaticResource KolumnaNaglowkaStyle}" />
+            <Label Grid.Column="3" Text="Zwierzę" Style="{StaticResource KolumnaNaglowkaStyle}" />
+            <Label Grid.Column="4" Text="Usługa" Style="{StaticResource KolumnaNaglowkaStyle}" />
+            <Label Grid.Column="5" Text="Ilość" Style="{StaticResource KolumnaNaglowkaStyle}" />
+            <Label Grid.Column="6" Text="Cena jedn." Style="{StaticResource KolumnaNaglowkaStyle}" />
+            <Label Grid.Column="7" Text="Wartość" Style="{StaticResource KolumnaNaglowkaStyle}" />
+        </Grid>
+
+        <!-- Wiersze: CollectionView powtarza ItemTemplate dla każdego elementu z Kolekcja. -->
+        <CollectionView Grid.Row="2"
+                        ItemsSource="{Binding Kolekcja}"
+                        SelectionMode="None">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.EmptyView>
+                <Label Text="Brak danych do wyświetlenia." Padding="10" TextColor="{StaticResource Gray500}" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <!-- W szablonie wiersza BindingContext to jeden obiekt PozycjaWizytyForView. -->
+                <DataTemplate x:DataType="item:PozycjaWizytyForView">
+                    <Grid ColumnDefinitions="50,90,130,110,240,70,110,110"
+                          Style="{StaticResource WierszTabeliStyle}">
+                        <Label Grid.Column="0" Text="{Binding Id}" Style="{StaticResource KomorkaStyle}" />
+                        <Label Grid.Column="1" Text="{Binding WizytaId}" Style="{StaticResource KomorkaStyle}" />
+                        <Label Grid.Column="2" Text="{Binding DataWizyty, StringFormat='{0:dd.MM.yyyy HH:mm}'}" Style="{StaticResource KomorkaStyle}" />
+                        <Label Grid.Column="3" Text="{Binding ZwierzeImie}" Style="{StaticResource KomorkaStyle}" />
+                        <Label Grid.Column="4" Text="{Binding UslugaNazwa}" Style="{StaticResource KomorkaStyle}" />
+                        <Label Grid.Column="5" Text="{Binding Ilosc}" Style="{StaticResource KomorkaStyle}" />
+                        <Label Grid.Column="6" Text="{Binding CenaJednostkowa, StringFormat='{0:N2} zł'}" Style="{StaticResource KomorkaStyle}" />
+                        <Label Grid.Column="7" Text="{Binding Wartosc, StringFormat='{0:N2} zł'}" Style="{StaticResource KomorkaStyle}" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

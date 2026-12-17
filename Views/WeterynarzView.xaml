@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+    Formularz "Dodawanie weterynarza" (lab 3, wzór z wykładu MAUI_3: TowarView).
+    Każde pole jest powiązane ({Binding ...}) z właściwością w WeterynarzViewModel.
+    Gwiazdka * = pole wymagane (sprawdza to WalidujAsync w ViewModelu).
+-->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:KlinikaWeterynaryjna.ViewModels"
+             x:Class="KlinikaWeterynaryjna.Views.WeterynarzView"
+             x:DataType="vm:WeterynarzViewModel"
+             Title="Dodawanie weterynarza">
+
+    <ScrollView BackgroundColor="{StaticResource White}">
+        <VerticalStackLayout Padding="20"
+                             Spacing="10"
+                             MaximumWidthRequest="450"
+                             HorizontalOptions="Start"
+                             BackgroundColor="{StaticResource White}">
+
+            <Label Text="Dodawanie weterynarza" Style="{StaticResource HeaderStyle}" />
+
+            <Label Text="Imię *" Style="{StaticResource LabelStyle}" />
+            <Border Style="{StaticResource EntryBorderStyle}">
+                <Entry Text="{Binding Imie}" MaxLength="50"
+                       Style="{StaticResource EntryStyle}" />
+            </Border>
+            <Label Text="Nazwisko *" Style="{StaticResource LabelStyle}" />
+            <Border Style="{StaticResource EntryBorderStyle}">
+                <Entry Text="{Binding Nazwisko}" MaxLength="80"
+                       Style="{StaticResource EntryStyle}" />
+            </Border>
+            <Label Text="Specjalizacja *" Style="{StaticResource LabelStyle}" />
+            <Border Style="{StaticResource EntryBorderStyle}">
+                <Entry Text="{Binding Specjalizacja}" MaxLength="80"
+                       Style="{StaticResource EntryStyle}" />
+            </Border>
+            <Label Text="Numer PWZ *" Style="{StaticResource LabelStyle}" />
+            <Border Style="{StaticResource EntryBorderStyle}">
+                <Entry Text="{Binding NumerPwz}" MaxLength="20" Placeholder="np. PWZ-1005"
+                       Style="{StaticResource EntryStyle}" />
+            </Border>
+            <Label Text="Telefon" Style="{StaticResource LabelStyle}" />
+            <Border Style="{StaticResource EntryBorderStyle}">
+                <Entry Text="{Binding Telefon}" MaxLength="20" Keyboard="Telephone"
+                       Style="{StaticResource EntryStyle}" />
+            </Border>
+            <!-- CheckBox = pole wyboru tak/nie, powiązane z właściwością typu bool. -->
+            <HorizontalStackLayout Spacing="5">
+                <CheckBox IsChecked="{Binding CzyAktywny}" Color="{StaticResource Primary}" />
+                <Label Text="Aktywny (pracuje w klinice)" VerticalOptions="Center" Style="{StaticResource LabelStyle}" />
+            </HorizontalStackLayout>
+
+            <!-- Przyciski: Command łączy kliknięcie z komendą z klasy bazowej ObiektViewModel. -->
+            <HorizontalStackLayout Spacing="10">
+                <Button Text="Zapisz weterynarza"
+                        Command="{Binding ZapiszCommand}"
+                        Style="{StaticResource ButtonStyle}" />
+                <Button Text="Anuluj"
+                        Command="{Binding AnulujCommand}"
+                        Style="{StaticResource AnulujButtonStyle}" />
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

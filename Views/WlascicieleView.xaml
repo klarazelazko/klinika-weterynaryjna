@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+    Widok listy "Właściciele".
+    x:DataType mówi kompilatorowi, jakiego typu jest BindingContext (tu: WlascicieleViewModel),
+    dzięki temu literówka w {Binding ...} jest wykrywana już przy kompilacji.
+-->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:KlinikaWeterynaryjna.ViewModels"
+             xmlns:models="clr-namespace:KlinikaWeterynaryjna.Models"
+             x:Class="KlinikaWeterynaryjna.Views.WlascicieleView"
+             x:DataType="vm:WlascicieleViewModel"
+             Title="Właściciele">
+
+    <Grid Padding="10"
+          RowDefinitions="Auto,Auto,*"
+          BackgroundColor="White">
+
+        <!-- Tytuł i przycisk "Dodaj" w jednym wierszu: kolumna * zajmuje resztę miejsca, Auto tyle, ile przycisk. -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+            <Label Grid.Column="0" Text="Właściciele" Style="{StaticResource TytulListyStyle}" />
+            <Button Grid.Column="1"
+                    Text="+ Dodaj"
+                    Command="{Binding DodajCommand}"
+                    Style="{StaticResource DodajButtonStyle}" />
+        </Grid>
+
+        <!-- Nagłówek tabeli: nazwy kolumn. Szerokości kolumn muszą być takie same jak w wierszach. -->
+        <Grid Grid.Row="1"
+              ColumnDefinitions="60,120,150,120,220,230,140"
+              Style="{StaticResource NaglowekTabeliStyle}">
+                <Label Grid.Column="0" Text="Id" Style="{StaticResource KolumnaNaglowkaStyle}" />
+                <Label Grid.Column="1" Text="Imię" Style="{StaticResource KolumnaNaglowkaStyle}" />
+                <Label Grid.Column="2" Text="Nazwisko" Style="{StaticResource KolumnaNaglowkaStyle}" />
+                <Label Grid.Column="3" Text="Telefon" Style="{StaticResource KolumnaNaglowkaStyle}" />
+                <Label Grid.Column="4" Text="E-mail" Style="{StaticResource KolumnaNaglowkaStyle}" />
+                <Label Grid.Column="5" Text="Adres" Style="{StaticResource KolumnaNaglowkaStyle}" />
+                <Label Grid.Column="6" Text="Data rejestracji" Style="{StaticResource KolumnaNaglowkaStyle}" />
+        </Grid>
+
+        <!-- Wiersze: CollectionView powtarza ItemTemplate dla każdego elementu z Kolekcja. -->
+        <CollectionView Grid.Row="2"
+                        ItemsSource="{Binding Kolekcja}"
+                        SelectionMode="None">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.EmptyView>
+                <Label Text="Brak danych do wyświetlenia." Padding="10" TextColor="{StaticResource Gray500}" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <!-- W szablonie wiersza BindingContext to jeden obiekt Wlasciciel, a nie ViewModel. -->
+                <DataTemplate x:DataType="models:Wlasciciel">
+                    <Grid ColumnDefinitions="60,120,150,120,220,230,140"
+                          Style="{StaticResource WierszTabeliStyle}">
+                        <Label Grid.Column="0" Text="{Binding Id}" Style="{StaticResource KomorkaStyle}" />
+                        <Label Grid.Column="1" Text="{Binding Imie}" Style="{StaticResource KomorkaStyle}" />
+                        <Label Grid.Column="2" Text="{Binding Nazwisko}" Style="{StaticResource KomorkaStyle}" />
+                        <Label Grid.Column="3" Text="{Binding Telefon}" Style="{StaticResource KomorkaStyle}" />
+                        <Label Grid.Column="4" Text="{Binding Email}" Style="{StaticResource KomorkaStyle}" />
+                        <Label Grid.Column="5" Text="{Binding Adres}" Style="{StaticResource KomorkaStyle}" />
+                        <Label Grid.Column="6" Text="{Binding DataRejestracji, StringFormat='{0:dd.MM.yyyy}'}" Style="{StaticResource KomorkaStyle}" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

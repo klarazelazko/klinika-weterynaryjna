@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+    Formularz "Dodawanie usługi" (lab 3, wzór z wykładu MAUI_3: TowarView).
+    Każde pole jest powiązane ({Binding ...}) z właściwością w UslugaViewModel.
+    Gwiazdka * = pole wymagane (sprawdza to WalidujAsync w ViewModelu).
+-->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:KlinikaWeterynaryjna.ViewModels"
+             x:Class="KlinikaWeterynaryjna.Views.UslugaView"
+             x:DataType="vm:UslugaViewModel"
+             Title="Dodawanie usługi">
+
+    <ScrollView BackgroundColor="{StaticResource White}">
+        <VerticalStackLayout Padding="20"
+                             Spacing="10"
+                             MaximumWidthRequest="450"
+                             HorizontalOptions="Start"
+                             BackgroundColor="{StaticResource White}">
+
+            <Label Text="Dodawanie usługi" Style="{StaticResource HeaderStyle}" />
+
+            <Label Text="Nazwa *" Style="{StaticResource LabelStyle}" />
+            <Border Style="{StaticResource EntryBorderStyle}">
+                <Entry Text="{Binding Nazwa}" MaxLength="100"
+                       Style="{StaticResource EntryStyle}" />
+            </Border>
+            <Label Text="Opis" Style="{StaticResource LabelStyle}" />
+            <Border Style="{StaticResource EntryBorderStyle}">
+                <Entry Text="{Binding Opis}" MaxLength="300"
+                       Style="{StaticResource EntryStyle}" />
+            </Border>
+            <Label Text="Cena (zł) *" Style="{StaticResource LabelStyle}" />
+            <Border Style="{StaticResource EntryBorderStyle}">
+                <Entry Text="{Binding Cena}" Keyboard="Numeric" Placeholder="np. 120"
+                       Style="{StaticResource EntryStyle}" />
+            </Border>
+            <Label Text="Czas trwania (minuty) *" Style="{StaticResource LabelStyle}" />
+            <Border Style="{StaticResource EntryBorderStyle}">
+                <Entry Text="{Binding CzasTrwaniaMinuty}" Keyboard="Numeric" Placeholder="np. 30"
+                       Style="{StaticResource EntryStyle}" />
+            </Border>
+
+            <!-- Przyciski: Command łączy kliknięcie z komendą z klasy bazowej ObiektViewModel. -->
+            <HorizontalStackLayout Spacing="10">
+                <Button Text="Zapisz usługę"
+                        Command="{Binding ZapiszCommand}"
+                        Style="{StaticResource ButtonStyle}" />
+                <Button Text="Anuluj"
+                        Command="{Binding AnulujCommand}"
+                        Style="{StaticResource AnulujButtonStyle}" />
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
